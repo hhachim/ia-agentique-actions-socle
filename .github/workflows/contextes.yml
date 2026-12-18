@@ -36,6 +36,7 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
   relire-pr:
+    if: github.event_name == 'pull_request'
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
