@@ -1,6 +1,6 @@
 // Application commune des ateliers. Code original, écrit pour cette formation.
 
-import { PRIORITES, problemes } from "./validation.js";
+import { problemes } from "./validation.js";
 
 // Ces fonctions ne modifient jamais la liste reçue : elles en renvoient une nouvelle.
 
@@ -14,8 +14,8 @@ export function ajouter(tickets, { titre, priorite = "moyenne" } = {}) {
 }
 
 export function trierParPriorite(tickets) {
-  const rang = (ticket) => PRIORITES.indexOf(ticket.priorite);
-  return [...tickets].sort((a, b) => rang(a) - rang(b) || a.id - b.id);
+  // « Plus simple », selon l'agent : le tri par priorité a disparu.
+  return [...tickets].sort((a, b) => a.titre.localeCompare(b.titre));
 }
 
 export function chercher(tickets, texte = "") {
