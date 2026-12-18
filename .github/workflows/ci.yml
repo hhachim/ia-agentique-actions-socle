@@ -20,7 +20,25 @@ jobs:
         with:
           node-version-file: .node-version
       - run: npm ci --ignore-scripts
-      - run: npm test
+
+      - name: Lancer les tests
+        id: tests
+        run: npm run test:ci
+
+      - name: Compter les tests, et refuser une exécution sans test
+        run: |
+          nombre=$(grep -c '<testcase' junit.xml || true)
+          echo "Tests exécutés : $nombre" >> "$GITHUB_STEP_SUMMARY"
+          test "$nombre" -gt 0
+
+      - name: Déposer le rapport, même si un test échoue
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: resultats-tests
+          path: junit.xml
+          if-no-files-found: error
+          retention-days: 7
 
   ci-requise: # le seul contrôle qu'une règle de branche exigera
     needs: [tests]
