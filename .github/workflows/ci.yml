@@ -70,7 +70,11 @@ jobs:
 
   ci-requise: # le seul contrôle qu'une règle de branche exigera
     needs: [tests]
+    if: ${{ always() }} # sans cette ligne, le job est sauté quand « tests » échoue, et un job sauté passe
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
-      - run: echo "Tout est vert"
+      - name: Tout doit avoir réussi
+        env:
+          RESULTAT: ${{ needs.tests.result }}
+        run: test "$RESULTAT" = "success"
