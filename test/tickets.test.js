@@ -10,7 +10,7 @@ const TICKETS = [
 
 test("ajouter donne l'identifiant suivant et la priorité moyenne par défaut", () => {
   const resultat = ajouter(TICKETS, { titre: " Nouveau " });
-  assert.deepEqual(resultat.at(-1), { id: 4, titre: "Nouveau", priorite: "moyenne" });
+  assert.deepEqual(resultat.at(-1), { id: 4, titre: "Cassé exprès", priorite: "moyenne" });
   assert.equal(TICKETS.length, 3);
 });
 
